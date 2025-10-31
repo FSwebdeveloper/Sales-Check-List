@@ -1,10 +1,10 @@
 //jshint esversion:6
-
+require("dotenv").config();
 const express = require("express");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
 const _ = require("lodash");
-require("dotenv").config();
+
 
 
 const app = express();
@@ -17,7 +17,7 @@ app.use(express.static("public"));
 main().catch(err => console.log(err));
 
 async function main() {
-  await mongoose.connect('mongodb+srv://manikhaldar247:haldar247@cluster0.mlikrlt.mongodb.net/todolistDB');
+  await mongoose.connect('mongodb+srv://achintahaldar183:haldar183@cluster0.nmmu2sp.mongodb.net/todolistDB');
 
   // use `await mongoose.connect('mongodb://user:password@127.0.0.1:27017/test');` if your database has auth enabled
 }
@@ -29,18 +29,50 @@ const itemsSchema = {
 const Item = mongoose.model("Item", itemsSchema);
 
 const item1 = new Item ({
-  name: "Welcome to your todolist!"
+  name: "Enquiry Details."
 });
 
 const item2 = new Item ({
-  name:"Hit the + add the new item."
+  name:"Put on Sales Sheet."
 });
 
 const item3 = new Item ({
-  name: "Check to the delete item."
+  name: "Prepare (Vendor Contact)."
 });
 
-const defaultItems = [item1, item2, item3];
+const item4 = new Item ({
+  name: "Vendor Package."
+});
+
+const item5 = new Item ({
+  name: "Research & Review The Package."
+});
+
+const item6 = new Item ({
+  name:"Send The Package (Payment / Cancellation)."
+});
+
+const item7 = new Item ({
+  name: "Ask The Feedback."
+});
+
+const item8 = new Item ({
+  name: "Follow Up."
+});
+
+const item9 = new Item ({
+  name: "If Modify."
+});
+
+const item10 = new Item ({
+  name: "Follow Up Again."
+});
+
+const item11 = new Item ({
+  name: "Final (Booked / Cancel)."
+});
+
+const defaultItems = [item1, item2, item3, item4, item5, item6, item7, item8, item9, item10, item11];
 
 
 const listSchema = {
